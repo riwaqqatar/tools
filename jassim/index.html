@@ -209,7 +209,7 @@ const T={
    hint:'اضغطوا الزر أو زر المسافة، وجاسم يسحب اسم من الطاسة ويناديه.',winner:'الاسم',class:'الصف',newClass:'+ صف جديد',
    className:'اسم الصف',list:'الأسماء — اسم في كل سطر',listNote:'تقدرون تكتبون عربي أو إنجليزي، أو تلصقون القائمة كاملة من ملف.',
    save:'حفظ',reset:'رجّع كل الأسماء للطاسة',optRemove:'الاسم يطلع من الطاسة',optRemoveS:'ما يتكرر نفس الاسم إلا بعد ما تخلص الأسماء',
-   optVoice:'جاسم ينادي الاسم',optVoiceS:'بصوت الجهاز، عربي أو إنجليزي حسب الاسم',optSound:'أصوات خفيفة',optSoundS:'طبلة وورق',
+   optVoice:'جاسم ينادي الاسم (تجريبي)',optVoiceS:'بصوت الجهاز. بعض الأجهزة ما تنطق الأسماء العربية صح، جرّبوه أول',optSound:'أصوات خفيفة',optSoundS:'طبلة وورق',
    optSpeed:'السرعة',optSpeedS:'عرض كامل أو سحب سريع',show:'عرض',quick:'سريع',
    emptyMsg:'الطاسة فاضية! كل الأسماء طلعت.',refill:'رجّع الأسماء',
    privacy:'الأسماء تنحفظ على هذا الجهاز فقط، وما تنرسل لأي مكان.',
@@ -221,7 +221,7 @@ const T={
    hint:'Press the button or the spacebar. Jassim pulls a name from the bowl and calls it out.',winner:'And the name is',class:'Class',newClass:'+ New class',
    className:'Class name',list:'Names — one per line',listNote:'Arabic or English both work. You can paste a whole list from a file.',
    save:'Save',reset:'Put every name back in the bowl',optRemove:'Drawn names leave the bowl',optRemoveS:'No repeats until everyone has had a turn',
-   optVoice:'Jassim says the name',optVoiceS:'Uses the device voice, Arabic or English per name',optSound:'Soft sounds',optSoundS:'Drum roll and paper',
+   optVoice:'Jassim says the name (beta)',optVoiceS:'Uses the device voice. Some devices mispronounce Arabic names, so test it first',optSound:'Soft sounds',optSoundS:'Drum roll and paper',
    optSpeed:'Speed',optSpeedS:'Full show or quick draw',show:'Show',quick:'Quick',
    emptyMsg:'The bowl is empty! Every name has been drawn.',refill:'Put names back',
    privacy:'Names are saved on this device only and are never sent anywhere.',
@@ -241,11 +241,12 @@ let S=null;
 function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
   if(!S||!Array.isArray(S.classes)||!S.classes.length){
     const l=(navigator.language||'ar').toLowerCase().startsWith('ar')?'ar':'en';
-    S={lang:l,cur:0,remove:true,voice:true,sound:true,speed:'show',
+    S={lang:l,cur:0,remove:true,voice:false,voiceV:2,sound:true,speed:'show',
        classes:[{name:T[l].firstClass,names:T[l].sample.split('\n'),drawn:[]}]};
   }}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 load();
+if(S&&S.voiceV!==2){S.voice=false;S.voiceV=2;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const C=()=>S.classes[Math.min(S.cur,S.classes.length-1)];
 const pool=()=>{const c=C();return S.remove?c.names.filter((n,i)=>!c.drawn.includes(i)):c.names.map((n,i)=>i).map(i=>c.names[i]);};
 const poolIdx=()=>{const c=C();return c.names.map((n,i)=>i).filter(i=>!S.remove||!c.drawn.includes(i));};
@@ -432,7 +433,7 @@ function placeEmpty(){const {bx,by,R}=G;if(!R)return;emp.style.left=Math.max(12,
 /* ================= UI refresh ================= */
 function refreshUI(){const L=T[S.lang],c=C(),left=poolIdx().length;
   $('#nLeft').textContent=num(left,S.lang);$('#clsName').textContent=c.name;
-  $('#drawBtn').disabled=busy;$('#bVoice').classList.toggle('off',!S.voice);
+  $('#drawBtn').disabled=busy;$('#bVoice').classList.toggle('off',!S.sound);
   const dr=$('#drawn');dr.innerHTML='';c.drawn.slice().reverse().forEach((i,k)=>{const n=c.names[i];if(n==null)return;
     const d=document.createElement('div');d.className='tag'+(k===0&&fresh?' new':'');d.dir=isAr(n)?'rtl':'ltr';
     d.innerHTML='<i>'+String(c.drawn.length-k).padStart(2,'0')+'</i>';d.appendChild(document.createTextNode(n));dr.appendChild(d)});
@@ -502,7 +503,7 @@ $('#spShow').onclick=()=>{S.speed='show';save();fillDrawer()};$('#spQuick').oncl
 
 /* ================= top buttons + keys ================= */
 $('#drawBtn').onclick=drawName;
-$('#bVoice').onclick=()=>{S.voice=!S.voice;save();refreshUI();if(S.voice)say(S.lang==='ar'?'هلا':'Hello')};
+$('#bVoice').onclick=()=>{S.sound=!S.sound;save();refreshUI();if(S.sound)tada()};
 $('#bLang').onclick=()=>{S.lang=S.lang==='ar'?'en':'ar';save();applyLang()};
 $('#bFull').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener('keydown',e=>{if(drawer.classList.contains('on')){if(e.key==='Escape'){saveDrawer();closeDrawer()}return}
