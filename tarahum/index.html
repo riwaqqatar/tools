@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استبيان مبادرة تراحم</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--g:#46764C;--g2:#2F5434;--gold:#CC962B;--ink:#232323;--mute:#77756C;--paper:#F6F2E8;--line:#E2DBCB;--pale:#EAF1E8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Tajawal,'Segoe UI',Tahoma,sans-serif;color:var(--ink);background:var(--paper);min-height:100dvh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+/* geometric corner ornaments (8-point star lattice) */
+body::before,body::after{content:"";position:fixed;width:300px;height:300px;pointer-events:none;opacity:.07;z-index:0;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%2346764C' stroke-width='1.6'%3E%3Cpath d='M30 4 L38 22 L56 30 L38 38 L30 56 L22 38 L4 30 L22 22 Z'/%3E%3Crect x='17' y='17' width='26' height='26' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='5'/%3E%3C/g%3E%3C/svg%3E") repeat}
+body::before{top:-90px;left:-90px;border-radius:50%}
+body::after{bottom:-90px;right:-90px;border-radius:50%}
+header{position:relative;z-index:1;width:100%;max-width:620px;padding:18px 22px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:46px;transition:opacity .2s}
+body.w header img{opacity:0}
+#back{border:0;background:none;color:var(--g);font:700 16px Tajawal;cursor:pointer;padding:8px 4px;visibility:hidden;display:flex;align-items:center;gap:6px}
+#back.on{visibility:visible}
+#lang{border:1.5px solid var(--g);background:none;color:var(--g);font:700 13px 'Segoe UI',sans-serif;border-radius:20px;padding:5px 12px;cursor:pointer;display:none}
+#lang.on{display:inline-block}
+.bar{position:relative;z-index:1;width:100%;max-width:620px;padding:0 22px}
+.track{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--gold);border-radius:4px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+main{position:relative;z-index:1;flex:1;width:100%;max-width:620px;padding:26px 22px 40px;display:flex;flex-direction:column}
+.step{animation:in .38s cubic-bezier(.3,.7,.3,1)}
+@keyframes in{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+[dir=ltr] .step{animation-name:inl} @keyframes inl{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.kick{color:var(--gold);font-weight:700;font-size:14px;margin-bottom:8px;letter-spacing:.2px}
+h1{font-size:clamp(24px,6.2vw,31px);line-height:1.35;font-weight:800;color:var(--g2);margin-bottom:8px}
+.hint{color:var(--mute);font-size:16px;line-height:1.6;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:#fff;border:1.8px solid var(--line);border-radius:16px;padding:15px 17px;font:600 18px Tajawal;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:#B9CBB6}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--g);background:var(--pale)}
+.opt .ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:24px}
+.opt small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1.8px solid var(--line);border-radius:30px;padding:12px 20px;font:700 18px Tajawal;cursor:pointer;color:var(--ink)}
+.chip.sel{background:var(--g);border-color:var(--g);color:#fff}
+.chip .l{color:var(--gold);font-weight:800;margin-inline-end:6px}
+.chip.sel .l{color:#F3D9A4}
+/* faces */
+.faces{display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.face{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font:600 13px Tajawal;color:var(--mute);padding:4px 0}
+.face svg{width:min(17vw,78px);height:min(17vw,78px);transition:transform .18s}
+.face:hover svg{transform:translateY(-3px)}
+.face.sel svg{transform:scale(1.14)}
+.face.sel{color:var(--g2);font-weight:800}
+.face .fc{fill:#fff;stroke:#BDB6A3;stroke-width:3}
+.face .f0{fill:#F8E1DC}.face .f1{fill:#FBEBDD}.face .f2{fill:#F6F0DF}.face .f3{fill:#E9F1E2}.face .f4{fill:#DDEBD8}
+.face.sel .fc{fill:#F7E3B8;stroke:var(--gold);stroke-width:4}
+.face .ft{stroke:#5B574C;stroke-width:3.4;stroke-linecap:round;fill:none}
+.face .fe{fill:#5B574C}
+.scaleends{display:flex;justify-content:space-between;color:var(--mute);font-size:13px;margin-top:8px}
+/* nps */
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+.nps button{aspect-ratio:1;border:1.8px solid var(--line);background:#fff;border-radius:10px;font:700 16px Tajawal;cursor:pointer;color:var(--ink)}
+.nps button.sel{background:var(--g);border-color:var(--g);color:#fff}
+.nps-ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:8px}
+select,textarea,input[type=text],input[type=number]{width:100%;font:500 18px Tajawal;color:var(--ink);background:#fff;border:1.8px solid var(--line);border-radius:14px;padding:14px 16px;outline:none}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2346764C' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 16px center;padding-left:40px}
+[dir=ltr] select{background-position:right 16px center;padding-left:16px;padding-right:40px}
+select:focus,textarea:focus,input:focus{border-color:var(--g)}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+.next{margin-top:26px;width:100%;display:block;background:var(--g);color:#fff;border:0;border-radius:16px;padding:16px;font:800 19px Tajawal;cursor:pointer;transition:opacity .15s,background .15s}
+.next:disabled{opacity:.35;cursor:default}
+.next:not(:disabled):hover{background:var(--g2)}
+.skip{margin:10px auto 0;display:block;background:none;border:0;color:var(--mute);font:600 15px Tajawal;cursor:pointer;padding:6px}
+.welcome{text-align:center;display:flex;flex-direction:column;align-items:center}
+.welcome img{width:min(56vw,230px);margin:10px 0 18px}
+.welcome .tag{color:var(--gold);font-weight:700;font-size:17px;margin-bottom:18px}
+.welcome p{color:var(--mute);font-size:17px;line-height:1.7;max-width:440px}
+.pill{display:inline-flex;gap:8px;align-items:center;background:var(--pale);color:var(--g2);border-radius:30px;padding:7px 15px;font-size:14px;font-weight:600;margin-top:18px}
+.done{text-align:center;display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.done .big{width:120px;height:120px;border-radius:50%;background:var(--pale);display:grid;place-items:center;margin-bottom:22px}
+.done h1{font-size:32px}
+.done p{color:var(--mute);font-size:17px;line-height:1.7}
+.done .tag{margin-top:24px;color:var(--gold);font-weight:700;font-size:18px}
+#demo{position:relative;z-index:1;display:none;background:#FBEAE8;color:#A33326;font-size:13px;font-weight:600;padding:6px 14px;border-radius:0 0 10px 10px}
+.hp{position:fixed;top:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;border:0;padding:0}
+footer{position:relative;z-index:1;color:#A9A496;font-size:12px;padding:0 0 18px}
+@media (min-width:700px){main{padding-top:40px}}
+</style>
+</head>
+<body>
+<div id="demo">نسخة تجريبية: الردود لا تُرسل بعد</div>
+<header><button id="back" aria-label="رجوع">→ <span>رجوع</span></button><button id="lang">English</button><img src="logo.png" alt="تراحم"></header>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div></div>
+<main id="main"></main>
+<footer id="foot">مبادرة تراحم · لا نطلب اسمك</footer>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<script>
+/* ===== settings ===== */
+const SCRIPT_URL = '';            // Google Apps Script web-app URL (ends with /exec). Empty = preview mode.
+const ACTIVITIES = [{"id": "r2", "name": "قدرهم كبير", "g": "نوفمبر 2026"}, {"id": "r3", "name": "للقدس أوفياء", "g": "نوفمبر 2026"}, {"id": "r4", "name": "منتدى قطاف القرآني", "g": "نوفمبر 2026"}, {"id": "r5", "name": "قصة «رحمة» – مجمع التربية السمعية", "g": "نوفمبر 2026"}, {"id": "r6", "name": "قصة «رحمة» – الأكاديمية العربية الدولية", "g": "نوفمبر 2026"}, {"id": "r7", "name": "قصة «رحمة» – مستشفى سدرة", "g": "نوفمبر 2026"}, {"id": "r8", "name": "قصة «رحمة» – مدرسة الظعاين الابتدائية الإعدادية للبنات", "g": "أكتوبر 2026"}, {"id": "r9", "name": "قُمعة", "g": "أكتوبر 2026"}, {"id": "r10", "name": "قصة «رحمة» – أكاديمية أمجاد الدولية", "g": "أكتوبر 2026"}, {"id": "r11", "name": "يومنا كلنا", "g": "أكتوبر 2026"}, {"id": "r12", "name": "حملة «عدسة طموح»", "g": "أكتوبر 2026"}, {"id": "r13", "name": "قصة «رحمة» – روضة الأفضلية", "g": "أكتوبر 2026"}, {"id": "r14", "name": "اليوم العالمي للغات الإشارة", "g": "سبتمبر 2026"}, {"id": "r15", "name": "حملة «بحرنا أمانة» – شاطئ الوكرة العام", "g": "سبتمبر 2026"}, {"id": "r16", "name": "حملة «تمور من أجل الخير»", "g": "سبتمبر 2026"}, {"id": "r17", "name": "قصة «رحمة» – المتحف العربي للفن الحديث", "g": "سبتمبر 2026"}, {"id": "r18", "name": "حملة «نعين ونعاون»", "g": "أغسطس 2026"}, {"id": "r19", "name": "قصة «رحمة» – منصة أهالي التوحد", "g": "أغسطس 2026"}, {"id": "r20", "name": "حملة «بحرنا أمانة» – شاطئ أبو فنطاس", "g": "يوليو 2026"}, {"id": "r21", "name": "رثاء فقيد الوطن الكبير", "g": "يوليو 2026"}, {"id": "r22", "name": "قصة «رحمة» – الروضة الإنجليزية", "g": "يوليو 2026"}, {"id": "r23", "name": "أكاديمية أمجاد", "g": "يونيو 2026"}, {"id": "r24", "name": "قصة «رحمة» – معرض الدوحة الدولي للكتاب", "g": "يونيو 2026"}, {"id": "r25", "name": "مبادرة «شكرًا» بمعرض الكتاب", "g": "مايو 2026"}, {"id": "r26", "name": "مبادرة «منا وفينا»", "g": "مايو 2026"}, {"id": "r27", "name": "مسابقة تراحم الرمضانية", "g": "مارس 2026"}, {"id": "r28", "name": "حملة «بذل الخير الرمضانية»", "g": "مارس 2026"}, {"id": "r29", "name": "الدعاء للوطن", "g": "مارس 2026"}, {"id": "r30", "name": "مبادرة «دفء وعطاء»", "g": "فبراير 2026"}, {"id": "r31", "name": "مبادرة «دفء الشتاء»", "g": "فبراير 2026"}, {"id": "r32", "name": "مسابقة القصة «شكرًا»", "g": "يناير 2026"}, {"id": "r33", "name": "قصة «رحمة» – روضة المنار", "g": "2026"}];
+/* ===== text ===== */
+const FACE_AR = ['سيئ جدًا','سيئ','عادي','جيد','ممتاز'], FACE_EN = ['Very bad','Bad','Okay','Good','Excellent'];
+const ROLES = [
+ {v:'amb', ic:'🧒', t:'سفير أو سفيرة في تراحم', s:'شاركتُ في النشاط'},
+ {v:'par', ic:'👨‍👩‍👧', t:'ولي أمر سفير أو سفيرة', s:'شارك طفلي في النشاط'},
+ {v:'prt', ic:'🏫', t:'جهة شريكة أو مستضيفة', s:'مدرسة، مركز، شركة، متحف...'},
+ {v:'ben', ic:'🤝', t:'مستفيد من النشاط', s:'عامل، معلّم، زائر... / Beneficiary'}];
+const Q = {
+ role:{type:'choice', kick:'لنبدأ', t:'من أنت؟', h:'اختر ما يناسبك، ثم نسألك أسئلة قصيرة.', opts:ROLES},
+ activity:{type:'select', kick:'النشاط', t:'في أي نشاط شاركت؟', h:'اختر اسم النشاط من القائمة.', en:{t:'Which activity was it?', h:'Choose the activity from the list.'}},
+ // ambassadors
+ age:{type:'choice', kick:'عنك', t:'كم عمرك؟', opts:[{v:'6-8',t:'من 6 إلى 8'},{v:'9-11',t:'من 9 إلى 11'},{v:'12-14',t:'من 12 إلى 14'},{v:'15-17',t:'من 15 إلى 17'}]},
+ enjoy:{type:'faces', kick:'رأيك', t:'كم استمتعت بالنشاط؟'},
+ before:{type:'faces', kick:'قبل النشاط', t:'قبل النشاط: كم كنت تعرف عن الرحمة بهذه الفئة؟', h:'مثل: العمال، كبار السن، المرضى، الأيتام...', ends:['لا أعرف شيئًا','أعرف كثيرًا'], labels:['لا شيء','قليلًا','متوسط','جيدًا','كثيرًا']},
+ after:{type:'faces', kick:'بعد النشاط', t:'والآن بعد النشاط: كم تعرف عن الرحمة بهذه الفئة؟', ends:['لا أعرف شيئًا','أعرف كثيرًا'], labels:['لا شيء','قليلًا','متوسط','جيدًا','كثيرًا']},
+ value:{type:'multi', kick:'قيم تراحم', t:'أي قيمة شعرت بها أكثر في هذا النشاط؟', h:'يمكنك اختيار أكثر من قيمة.', opts:[{v:'تعاطف',l:'ت'},{v:'رفق',l:'ر'},{v:'إيثار',l:'ا'},{v:'حلم',l:'ح'},{v:'مبادرة',l:'م'}]},
+ again:{type:'choice', kick:'بعد اليوم', t:'هل ستقوم بعمل رحيم آخر من نفسك بعد هذا النشاط؟', opts:[{v:'نعم',ic:'💚',t:'نعم بالتأكيد'},{v:'ربما',ic:'🤔',t:'ربما'},{v:'لا',ic:'—',t:'لا'}]},
+ best:{type:'text', optional:true, kick:'كلمتك', t:'ما أجمل شيء تعلّمته أو شعرت به اليوم؟'},
+ // parents
+ sat:{type:'faces', kick:'رأيكم', t:'ما مدى رضاكم عن النشاط بشكل عام؟'},
+ org:{type:'faces', kick:'التنظيم', t:'كيف تقيّمون التنظيم؟', h:'الوقت، المكان، الإشراف، السلامة.'},
+ goal:{type:'faces', kick:'الهدف', t:'إلى أي مدى غرس النشاط قيمة الرحمة لدى طفلكم؟', labels:['أبدًا','قليلًا','متوسط','كثيرًا','جدًا']},
+ change:{type:'choice', kick:'ما لاحظتموه', t:'هل لاحظتم تغيّرًا في سلوك طفلكم بعد النشاط؟', h:'تعاطف، مساعدة الآخرين، مبادرة...', opts:[{v:'تغير واضح',t:'تغيّر واضح'},{v:'بعض التغير',t:'بعض التغيّر'},{v:'لا تغير',t:'لا تغيّر'},{v:'لا أعرف بعد',t:'لا أعرف بعد'}]},
+ story:{type:'text', optional:true, kick:'موقف', t:'اذكروا موقفًا لاحظتموه على طفلكم بعد النشاط.'},
+ nps:{type:'nps', kick:'التوصية', t:'ما احتمال أن تنصحوا أسرة أخرى بالانضمام إلى تراحم؟'},
+ suggest:{type:'text', optional:true, kick:'اقتراحاتكم', t:'ما الذي نحسّنه في الأنشطة القادمة؟'},
+ // partners
+ org_name:{type:'input', kick:'الجهة', t:'ما اسم جهتكم؟', ph:'مثال: مدرسة ...'},
+ coord:{type:'faces', kick:'التنسيق', t:'ما مدى رضاكم عن التنسيق مع المبادرة؟'},
+ quality:{type:'faces', kick:'التنفيذ', t:'كيف تقيّمون جودة تنفيذ النشاط؟'},
+ count:{type:'number', kick:'الأعداد', t:'كم عدد المستفيدين من جهتكم فعليًا؟', ph:'العدد'},
+ effect:{type:'text', kick:'الأثر', t:'ما الأثر الذي لاحظتموه على المستفيدين؟'},
+ repeat:{type:'choice', kick:'التعاون', t:'هل ترغبون في تكرار التعاون؟', opts:[{v:'نعم',t:'نعم'},{v:'ربما',t:'ربما'},{v:'لا',t:'لا'}]},
+ quote:{type:'text', optional:true, kick:'كلمة للتقرير', t:'كلمة عن المبادرة يمكن نشرها في تقرير الأثر.'},
+ consent:{type:'choice', kick:'النشر', t:'هل توافقون على نشر كلمتكم واسم جهتكم في التقرير؟', opts:[{v:'نعم',t:'نعم، أوافق'},{v:'لا',t:'لا'}]},
+ // beneficiaries (Arabic / English)
+ happy:{type:'faces', kick:'رأيك', t:'هل أسعدك هذا النشاط؟', en:{kick:'Your opinion', t:'Did this activity make you happy?'}},
+ msg:{type:'text', optional:true, kick:'رسالة', t:'رسالة قصيرة للأطفال', en:{kick:'Message', t:'A short message to the children'}},
+};
+const FLOW = {amb:['age','enjoy','before','after','value','again','best'], par:['sat','org','goal','change','story','nps','suggest'],
+              prt:['org_name','coord','quality','count','effect','repeat','quote','consent'], ben:['happy','msg']};
+/* ===== state ===== */
+const P = new URLSearchParams(location.search);
+const preset = ACTIVITIES.find(a => a.id === P.get('a'));
+let lang = 'ar', ans = {}, hist = [], cur = 'welcome';
+const $ = s => document.querySelector(s);
+const main = $('#main');
+if (!SCRIPT_URL) $('#demo').style.display = 'block';
+
+function seq(){ const r = ans.role; const s = ['role']; if(!preset) s.push('activity'); if(r) s.push(...FLOW[r]); return s; }
+function tx(q, k){ return (lang==='en' && q.en && q.en[k]) ? q.en[k] : q[k]; }
+function setLang(l){ lang=l; document.documentElement.dir = l==='en'?'ltr':'rtl'; document.documentElement.lang=l; $('#lang').textContent = l==='en'?'عربي':'English';
+  $('#foot').textContent = l==='en'?'Tarahum Initiative · we do not ask for your name':'مبادرة تراحم · لا نطلب اسمك';
+  $('#back span').textContent = l==='en'?'Back':'رجوع'; $('#back').firstChild.textContent = l==='en'?'← ':'→ '; render(); }
+$('#lang').onclick = () => setLang(lang==='en'?'ar':'en');
+$('#back').onclick = () => { if(hist.length){ cur = hist.pop(); render(); } };
+function go(next){ hist.push(cur); cur = next; render(); }
+function advance(){ const s = seq(); const i = s.indexOf(cur); if(i < s.length-1) go(s[i+1]); else submit(); }
+function progress(){ const s = seq(); const i = s.indexOf(cur); const n = ans.role ? s.length : s.length + 6;
+  $('#fill').style.width = cur==='welcome' ? '0%' : cur==='done' ? '100%' : Math.round(((i+1)/(n+1))*100)+'%'; }
+
+function faceSVG(i){ // i = 0..4 from sad to happy
+  const m = [ 'M27 63 Q40 50 53 63', 'M28 61 Q40 55 52 61', 'M28 59 L52 59', 'M28 56 Q40 64 52 56', 'M26 53 Q40 70 54 53' ][i];
+  const brow = i===0 ? '<path class="ft" d="M24 30 L33 34 M56 30 L47 34"/>' : '';
+  return `<svg viewBox="0 0 80 80"><circle class="fc f${i}" cx="40" cy="40" r="35"/>${brow}<circle class="fe" cx="30" cy="38" r="4"/><circle class="fe" cx="50" cy="38" r="4"/><path class="ft" d="${m}"/></svg>`;
+}
+function head(q){ return `<div class="kick">${tx(q,'kick')||''}</div><h1>${tx(q,'t')}</h1>${tx(q,'h')?`<p class="hint">${tx(q,'h')}</p>`:'<div style="height:14px"></div>'}`; }
+
+function render(){
+  $('#back').classList.toggle('on', hist.length>0 && cur!=='done');
+  $('#lang').classList.toggle('on', ans.role==='ben' && cur!=='welcome' && cur!=='role' && cur!=='done');
+  progress(); document.body.classList.toggle('w', cur==='welcome');
+  const el = document.createElement('div'); el.className='step';
+  if(cur==='welcome'){
+    el.className='step welcome';
+    el.innerHTML = `<img src="logo.png" alt="تراحم"><div class="tag">«لنجعل الرحمة أسلوب حياة»</div>
+      <h1>رأيك يصنع الأثر</h1><p>أسئلة قصيرة عن نشاط شاركت فيه مع مبادرة تراحم، تستغرق دقيقتين فقط.${preset?`<br><b style="color:var(--g2)">النشاط: ${preset.name}</b>`:''}</p>
+      <button class="next" style="max-width:420px;width:100%">ابدأ</button><span class="pill">🔒 لا نطلب اسمك أو رقمك</span>`;
+    el.querySelector('.next').onclick = () => go('role');
+  } else if(cur==='done'){
+    el.className='step done';
+    el.innerHTML = lang==='en'
+      ? `<div class="big">${faceSVG(4)}</div><h1>Thank you!</h1><p>Your answer has been received.</p><div class="tag">Tarahum Initiative</div>`
+      : `<div class="big">${faceSVG(4)}</div><h1>شكرًا لك</h1><p>وصلنا رأيك، وسيساعدنا على قياس أثر الأنشطة وتطويرها.</p><div class="tag">«لنجعل الرحمة أسلوب حياة»</div>`;
+  } else {
+    const q = Q[cur]; el.innerHTML = head(q); const box = document.createElement('div'); el.appendChild(box);
+    const nextBtn = (enabled, label) => { const b=document.createElement('button'); b.className='next'; b.textContent = label || (lang==='en'?'Next':'التالي'); b.disabled=!enabled; b.onclick=advance; el.appendChild(b); return b; };
+    if(q.type==='choice'){
+      box.className='opts';
+      q.opts.forEach(o => { const b=document.createElement('button'); b.className='opt'+(ans[cur]===o.v?' sel':'');
+        b.innerHTML = (o.ic?`<span class="ic">${o.ic}</span>`:'') + `<span>${o.t}${o.s?`<small>${o.s}</small>`:''}</span>`;
+        b.onclick = () => { if(cur==='role' && ans.role && ans.role!==o.v){ ans={activity:ans.activity, activity_other:ans.activity_other}; } ans[cur]=o.v; box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
+          if(cur==='role' && o.v!=='ben' && lang==='en') setLang('ar'); setTimeout(advance, 230); };
+        box.appendChild(b); });
+    } else if(q.type==='faces'){
+      box.className='faces';
+      const labels = q.labels || (lang==='en'?FACE_EN:FACE_AR);
+      for(let i=0;i<5;i++){ const b=document.createElement('button'); b.className='face'+(ans[cur]===i+1?' sel':''); b.innerHTML=faceSVG(i)+`<span>${labels[i]}</span>`;
+        b.onclick = () => { ans[cur]=i+1; box.querySelectorAll('.face').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 280); };
+        box.appendChild(b); }
+    } else if(q.type==='multi'){
+      box.className='chips'; ans[cur] = ans[cur] || [];
+      const nb = nextBtn(ans[cur].length>0);
+      q.opts.forEach(o => { const b=document.createElement('button'); b.className='chip'+(ans[cur].includes(o.v)?' sel':''); b.textContent=o.v;
+        b.onclick = () => { const a=ans[cur]; const k=a.indexOf(o.v); k<0?a.push(o.v):a.splice(k,1); b.classList.toggle('sel'); nb.disabled = a.length===0; };
+        box.appendChild(b); });
+    } else if(q.type==='nps'){
+      box.innerHTML = `<div class="nps"></div><div class="nps-ends"><span>0 = مستبعد</span><span>10 = بالتأكيد</span></div>`;
+      const g = box.querySelector('.nps');
+      for(let i=0;i<=10;i++){ const b=document.createElement('button'); b.textContent=i; if(ans[cur]===i) b.classList.add('sel');
+        b.onclick=()=>{ ans[cur]=i; g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 250); }; g.appendChild(b); }
+    } else if(q.type==='select'){
+      const s=document.createElement('select'); s.innerHTML = `<option value="">${lang==='en'?'Choose…':'اختر النشاط…'}</option>` +
+        groups().map(([g,list]) => `<optgroup label="${g}">${list.map(a=>`<option value="${a.id}" ${ans.activity===a.id?'selected':''}>${a.name}</option>`).join('')}</optgroup>`).join('') +
+        `<option value="other" ${ans.activity==='other'?'selected':''}>${lang==='en'?'Another activity':'نشاط آخر غير موجود في القائمة'}</option>`;
+      box.appendChild(s);
+      const other=document.createElement('input'); other.type='text'; other.placeholder = lang==='en'?'Activity name':'اكتب اسم النشاط'; other.style.marginTop='10px';
+      other.value = ans.activity_other||''; other.style.display = ans.activity==='other'?'block':'none'; box.appendChild(other);
+      const nb = nextBtn(!!ans.activity && (ans.activity!=='other' || !!ans.activity_other));
+      const chk = () => { ans.activity = s.value; ans.activity_other = other.value.trim(); other.style.display = s.value==='other'?'block':'none'; nb.disabled = !s.value || (s.value==='other' && !ans.activity_other); };
+      s.onchange = chk; other.oninput = chk;
+    } else { // text / input / number
+      const f = q.type==='text' ? document.createElement('textarea') : document.createElement('input');
+      if(q.type==='number'){ f.type='number'; f.inputMode='numeric'; f.min=0; } else if(q.type==='input') f.type='text';
+      f.placeholder = q.ph || (lang==='en'?'Write here…':'اكتب هنا…'); f.value = ans[cur] ?? ''; box.appendChild(f);
+      const nb = nextBtn(q.optional || String(f.value).trim()!=='');
+      f.oninput = () => { ans[cur] = f.value; nb.disabled = !q.optional && f.value.trim()===''; };
+      if(q.optional){ const sk=document.createElement('button'); sk.className='skip'; sk.textContent = lang==='en'?'Skip':'تخطّي'; sk.onclick=()=>{ ans[cur]=''; advance(); }; el.appendChild(sk); }
+      setTimeout(()=>f.focus({preventScroll:true}), 350);
+    }
+  }
+  main.replaceChildren(el); window.scrollTo({top:0});
+}
+function groups(){ const m = new Map(); ACTIVITIES.forEach(a => { if(!m.has(a.g)) m.set(a.g, []); m.get(a.g).push(a); }); return [...m.entries()]; }
+
+/* ===== send ===== */
+function payload(){
+  const act = preset || ACTIVITIES.find(a => a.id===ans.activity);
+  return { hp: $('#hp').value, role: ans.role, lang, activity_id: act ? act.id : (ans.activity||''), activity: act ? act.name : (ans.activity_other||''),
+    age: ans.age||'', enjoy: ans.enjoy||'', before: ans.before||'', after: ans.after||'', value: (ans.value||[]).join('، '), again: ans.again||'', best: ans.best||'',
+    sat: ans.sat||'', org: ans.org||'', goal: ans.goal||'', change: ans.change||'', story: ans.story||'', nps: ans.nps ?? '', suggest: ans.suggest||'',
+    org_name: ans.org_name||'', coord: ans.coord||'', quality: ans.quality||'', count: ans.count||'', effect: ans.effect||'', repeat: ans.repeat||'', quote: ans.quote||'', consent: ans.consent||'',
+    happy: ans.happy||'', msg: ans.msg||'', page: location.pathname, sent_at: new Date().toISOString() };
+}
+function queue(){ try{ return JSON.parse(localStorage.getItem('tarahum_q')||'[]'); }catch(e){ return []; } }
+function save(q){ localStorage.setItem('tarahum_q', JSON.stringify(q)); }
+async function send(d){ await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)}); }
+async function flush(){ if(!SCRIPT_URL) return; const q=queue(); const left=[]; for(const d of q){ try{ await send(d); }catch(e){ left.push(d); } } save(left); }
+async function submit(){
+  const d = payload();
+  if(!SCRIPT_URL){ const k=JSON.parse(localStorage.getItem('tarahum_preview')||'[]'); k.push(d); localStorage.setItem('tarahum_preview', JSON.stringify(k)); console.log('preview answer', d); }
+  else { try{ await send(d); }catch(e){ const q=queue(); q.push(d); save(q); } }
+  hist=[]; cur='done'; render();
+}
+if(preset) ans.activity = preset.id;
+flush(); render();
+</script>
+</body>
+</html>
