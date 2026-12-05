@@ -157,7 +157,8 @@ function setLang(l){ lang=l; document.documentElement.dir = l==='en'?'ltr':'rtl'
 $('#lang').onclick = () => setLang(lang==='en'?'ar':'en');
 $('#back').onclick = () => { if(hist.length){ cur = hist.pop(); render(); } };
 function go(next){ hist.push(cur); cur = next; render(); }
-function advance(){ const s = seq(); const i = s.indexOf(cur); if(i < s.length-1) go(s[i+1]); else submit(); }
+function advanceFrom(step){ if(cur===step) advance(); }   // 5 Dec: a double tap must not skip the next question
+function advance(){ if(submitted || cur==='done') return; const s = seq(); const i = s.indexOf(cur); if(i < s.length-1) go(s[i+1]); else submit(); }
 function progress(){ const s = seq(); const i = s.indexOf(cur); const n = ans.role ? s.length : s.length + 6;
   $('#fill').style.width = cur==='welcome' ? '0%' : cur==='done' ? '100%' : Math.round(((i+1)/(n+1))*100)+'%'; }
 
@@ -185,20 +186,20 @@ function render(){
       ? `<div class="big">${faceSVG(4)}</div><h1>Thank you!</h1><p>Your answer has been received.</p><div class="tag">Tarahum Initiative</div>`
       : `<div class="big">${faceSVG(4)}</div><h1>شكرًا لك</h1><p>وصلنا رأيك، وسيساعدنا على قياس أثر الأنشطة وتطويرها.</p><div class="tag">«لنجعل الرحمة أسلوب حياة»</div>`;
   } else {
-    const q = Q[cur]; el.innerHTML = head(q); const box = document.createElement('div'); el.appendChild(box);
-    const nextBtn = (enabled, label) => { const b=document.createElement('button'); b.className='next'; b.textContent = label || (lang==='en'?'Next':'التالي'); b.disabled=!enabled; b.onclick=advance; el.appendChild(b); return b; };
+    const q = Q[cur]; const here = cur; el.innerHTML = head(q); const box = document.createElement('div'); el.appendChild(box);
+    const nextBtn = (enabled, label) => { const b=document.createElement('button'); b.className='next'; b.textContent = label || (lang==='en'?'Next':'التالي'); b.disabled=!enabled; b.onclick=()=>advanceFrom(here); el.appendChild(b); return b; };
     if(q.type==='choice'){
       box.className='opts';
       q.opts.forEach(o => { const b=document.createElement('button'); b.className='opt'+(ans[cur]===o.v?' sel':'');
         b.innerHTML = (o.ic?`<span class="ic">${o.ic}</span>`:'') + `<span>${o.t}${o.s?`<small>${o.s}</small>`:''}</span>`;
         b.onclick = () => { if(cur==='role' && ans.role && ans.role!==o.v){ ans={activity:ans.activity, activity_other:ans.activity_other}; } ans[cur]=o.v; box.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel');
-          if(cur==='role' && o.v!=='ben' && lang==='en') setLang('ar'); setTimeout(advance, 230); };
+          if(cur==='role' && o.v!=='ben' && lang==='en') setLang('ar'); setTimeout(()=>advanceFrom(here), 230); };
         box.appendChild(b); });
     } else if(q.type==='faces'){
       box.className='faces';
       const labels = q.labels || (lang==='en'?FACE_EN:FACE_AR);
       for(let i=4;i>=0;i--){ const b=document.createElement('button'); b.className='face'+(ans[cur]===i+1?' sel':''); b.innerHTML=faceSVG(i)+`<span>${labels[i]}</span>`;
-        b.onclick = () => { ans[cur]=i+1; box.querySelectorAll('.face').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 280); };
+        b.onclick = () => { ans[cur]=i+1; box.querySelectorAll('.face').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(()=>advanceFrom(here), 280); };
         box.appendChild(b); }
     } else if(q.type==='multi'){
       box.className='chips'; ans[cur] = ans[cur] || [];
@@ -210,7 +211,7 @@ function render(){
       box.innerHTML = `<div class="nps"></div><div class="nps-ends"><span>10 = بالتأكيد</span><span>0 = مستبعد</span></div>`;
       const g = box.querySelector('.nps');
       for(let i=10;i>=0;i--){ const b=document.createElement('button'); b.textContent=i; if(ans[cur]===i) b.classList.add('sel');
-        b.onclick=()=>{ ans[cur]=i; g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 250); }; g.appendChild(b); }
+        b.onclick=()=>{ ans[cur]=i; g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(()=>advanceFrom(here), 250); }; g.appendChild(b); }
     } else if(q.type==='select'){
       const s=document.createElement('select'); s.innerHTML = `<option value="">${lang==='en'?'Choose…':'اختر النشاط…'}</option>` +
         groups().map(([g,list]) => `<optgroup label="${g}">${list.map(a=>`<option value="${a.id}" ${ans.activity===a.id?'selected':''}>${a.name}</option>`).join('')}</optgroup>`).join('') +
@@ -228,7 +229,7 @@ function render(){
       const nb = nextBtn(q.optional || String(f.value).trim()!=='');
       f.oninput = () => { if(q.type==='number'){ const v = f.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g,''); if(v!==f.value) f.value=v; }
         ans[cur] = f.value; nb.disabled = !q.optional && f.value.trim()===''; };
-      if(q.optional){ const sk=document.createElement('button'); sk.className='skip'; sk.textContent = lang==='en'?'Skip':'تخطّي'; sk.onclick=()=>{ ans[cur]=''; advance(); }; el.appendChild(sk); }
+      if(q.optional){ const sk=document.createElement('button'); sk.className='skip'; sk.textContent = lang==='en'?'Skip':'تخطّي'; sk.onclick=()=>{ if(cur!==here) return; ans[cur]=''; advance(); }; el.appendChild(sk); }
       setTimeout(()=>f.focus({preventScroll:true}), 350);
     }
   }
@@ -247,13 +248,16 @@ function payload(){
 }
 function queue(){ try{ return JSON.parse(localStorage.getItem('tarahum_q')||'[]'); }catch(e){ return []; } }
 function save(q){ localStorage.setItem('tarahum_q', JSON.stringify(q)); }
-async function send(d){ await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)}); }
+async function send(d){ await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', keepalive:true, headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d)}); }
 async function flush(){ if(!SCRIPT_URL) return; const q=queue(); const left=[]; for(const d of q){ try{ await send(d); }catch(e){ left.push(d); } } save(left); }
+let submitted = false;   // 5 Dec fix: one answer per visit, however many times the last button is tapped
 async function submit(){
+  if(submitted) return; submitted = true;
+  main.querySelectorAll('button').forEach(b => b.disabled = true);
   const d = payload();
+  hist=[]; cur='done'; render();            // thank-you screen at once, so nobody taps again while the sheet is slow
   if(!SCRIPT_URL){ const k=JSON.parse(localStorage.getItem('tarahum_preview')||'[]'); k.push(d); localStorage.setItem('tarahum_preview', JSON.stringify(k)); console.log('preview answer', d); }
   else { try{ await send(d); }catch(e){ const q=queue(); q.push(d); save(q); } }
-  hist=[]; cur='done'; render();
 }
 if(preset) ans.activity = preset.id;
 flush(); render();
