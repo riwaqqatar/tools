@@ -99,7 +99,7 @@ footer{position:relative;z-index:1;color:#A9A496;font-size:12px;padding:0 0 18px
 <script>
 /* ===== settings ===== */
 const SCRIPT_URL = '';            // Google Apps Script web-app URL (ends with /exec). Empty = preview mode.
-const ACTIVITIES = [{"id": "r2", "name": "قدرهم كبير", "g": "نوفمبر 2026"}, {"id": "r3", "name": "للقدس أوفياء", "g": "نوفمبر 2026"}, {"id": "r4", "name": "منتدى قطاف القرآني", "g": "نوفمبر 2026"}, {"id": "r5", "name": "قصة «رحمة» – مجمع التربية السمعية", "g": "نوفمبر 2026"}, {"id": "r6", "name": "قصة «رحمة» – الأكاديمية العربية الدولية", "g": "نوفمبر 2026"}, {"id": "r7", "name": "قصة «رحمة» – مستشفى سدرة", "g": "نوفمبر 2026"}, {"id": "r8", "name": "قصة «رحمة» – مدرسة الظعاين الابتدائية الإعدادية للبنات", "g": "أكتوبر 2026"}, {"id": "r9", "name": "قُمعة", "g": "أكتوبر 2026"}, {"id": "r10", "name": "قصة «رحمة» – أكاديمية أمجاد الدولية", "g": "أكتوبر 2026"}, {"id": "r11", "name": "يومنا كلنا", "g": "أكتوبر 2026"}, {"id": "r12", "name": "حملة «عدسة طموح»", "g": "أكتوبر 2026"}, {"id": "r13", "name": "قصة «رحمة» – روضة الأفضلية", "g": "أكتوبر 2026"}, {"id": "r14", "name": "اليوم العالمي للغات الإشارة", "g": "سبتمبر 2026"}, {"id": "r15", "name": "حملة «بحرنا أمانة» – شاطئ الوكرة العام", "g": "سبتمبر 2026"}, {"id": "r16", "name": "حملة «تمور من أجل الخير»", "g": "سبتمبر 2026"}, {"id": "r17", "name": "قصة «رحمة» – المتحف العربي للفن الحديث", "g": "سبتمبر 2026"}, {"id": "r18", "name": "حملة «نعين ونعاون»", "g": "أغسطس 2026"}, {"id": "r19", "name": "قصة «رحمة» – منصة أهالي التوحد", "g": "أغسطس 2026"}, {"id": "r20", "name": "حملة «بحرنا أمانة» – شاطئ أبو فنطاس", "g": "يوليو 2026"}, {"id": "r21", "name": "رثاء فقيد الوطن الكبير", "g": "يوليو 2026"}, {"id": "r22", "name": "قصة «رحمة» – الروضة الإنجليزية", "g": "يوليو 2026"}, {"id": "r23", "name": "أكاديمية أمجاد", "g": "يونيو 2026"}, {"id": "r24", "name": "قصة «رحمة» – معرض الدوحة الدولي للكتاب", "g": "يونيو 2026"}, {"id": "r25", "name": "مبادرة «شكرًا» بمعرض الكتاب", "g": "مايو 2026"}, {"id": "r26", "name": "مبادرة «منا وفينا»", "g": "مايو 2026"}, {"id": "r27", "name": "مسابقة تراحم الرمضانية", "g": "مارس 2026"}, {"id": "r28", "name": "حملة «بذل الخير الرمضانية»", "g": "مارس 2026"}, {"id": "r29", "name": "الدعاء للوطن", "g": "مارس 2026"}, {"id": "r30", "name": "مبادرة «دفء وعطاء»", "g": "فبراير 2026"}, {"id": "r31", "name": "مبادرة «دفء الشتاء»", "g": "فبراير 2026"}, {"id": "r32", "name": "مسابقة القصة «شكرًا»", "g": "يناير 2026"}, {"id": "r33", "name": "قصة «رحمة» – روضة المنار", "g": "2026"}];
+const ACTIVITIES = [{"id": "r2", "name": "قدرهم كبير", "g": "نوفمبر 2026"}, {"id": "r3", "name": "للقدس أوفياء", "g": "نوفمبر 2026"}, {"id": "r4", "name": "منتدى قطاف القرآني", "g": "نوفمبر 2026"}, {"id": "r5", "name": "قصة «رحمة» – مجمع التربية السمعية", "g": "نوفمبر 2026"}, {"id": "r6", "name": "قصة «رحمة» – الأكاديمية العربية الدولية", "g": "نوفمبر 2026"}, {"id": "r7", "name": "قصة «رحمة» – مستشفى سدرة", "g": "نوفمبر 2026"}, {"id": "r8", "name": "قصة «رحمة» – مدرسة الظعاين الابتدائية الإعدادية للبنات", "g": "أكتوبر 2026"}, {"id": "r9", "name": "قُمعة", "g": "أكتوبر 2026"}, {"id": "r10", "name": "قصة «رحمة» – أكاديمية أمجاد الدولية", "g": "أكتوبر 2026"}, {"id": "r11", "name": "يومنا كلنا", "g": "أكتوبر 2026"}, {"id": "r12", "name": "حملة «عدسة طموح»", "g": "أكتوبر 2026"}, {"id": "r13", "name": "قصة «رحمة» – روضة الأفضلية", "g": "أكتوبر 2026"}, {"id": "r14", "name": "اليوم العالمي للغات الإشارة", "g": "سبتمبر 2026"}, {"id": "r15", "name": "حملة «بحرنا أمانة» – شاطئ الوكرة العام", "g": "سبتمبر 2026"}, {"id": "r16", "name": "حملة «تمور من أجل الخير»", "g": "سبتمبر 2026"}, {"id": "r17", "name": "قصة «رحمة» – المتحف العربي للفن الحديث", "g": "سبتمبر 2026"}, {"id": "r18", "name": "حملة «نعين ونعاون»", "g": "أغسطس 2026"}, {"id": "r19", "name": "قصة «رحمة» – منصة أهالي التوحد", "g": "أغسطس 2026"}, {"id": "r20", "name": "حملة «بحرنا أمانة» – شاطئ أبو فنطاس", "g": "يوليو 2026"}, {"id": "r21", "name": "رثاء فقيد الوطن الكبير", "g": "يوليو 2026"}, {"id": "r22", "name": "قصة «رحمة» – الروضة الإنجليزية", "g": "يوليو 2026"}, {"id": "r23", "name": "أكاديمية أمجاد", "g": "يونيو 2026"}, {"id": "r24", "name": "قصة «رحمة» – معرض الدوحة الدولي للكتاب", "g": "يونيو 2026"}, {"id": "r25", "name": "مبادرة «شكرًا» بمعرض الكتاب", "g": "مايو 2026"}, {"id": "r26", "name": "مبادرة «منا وفينا»", "g": "مايو 2026"}, {"id": "r28", "name": "حملة «بذل الخير الرمضانية»", "g": "مارس 2026"}, {"id": "r29", "name": "الدعاء للوطن", "g": "مارس 2026"}, {"id": "r30", "name": "مبادرة «دفء وعطاء»", "g": "فبراير 2026"}, {"id": "r31", "name": "مبادرة «دفء الشتاء»", "g": "فبراير 2026"}, {"id": "r32", "name": "مسابقة القصة «شكرًا»", "g": "يناير 2026"}, {"id": "r33", "name": "قصة «رحمة» – روضة المنار", "g": "2026"}];
 /* ===== text ===== */
 const FACE_AR = ['سيئ جدًا','سيئ','عادي','جيد','ممتاز'], FACE_EN = ['Very bad','Bad','Okay','Good','Excellent'];
 const ROLES = [
@@ -111,7 +111,7 @@ const Q = {
  role:{type:'choice', kick:'لنبدأ', t:'من أنت؟', h:'اختر ما يناسبك، ثم نسألك أسئلة قصيرة.', opts:ROLES},
  activity:{type:'select', kick:'النشاط', t:'في أي نشاط شاركت؟', h:'اختر اسم النشاط من القائمة.', en:{t:'Which activity was it?', h:'Choose the activity from the list.'}},
  // ambassadors
- age:{type:'choice', kick:'عنك', t:'كم عمرك؟', opts:[{v:'6-8',t:'من 6 إلى 8'},{v:'9-11',t:'من 9 إلى 11'},{v:'12-14',t:'من 12 إلى 14'},{v:'15-17',t:'من 15 إلى 17'}]},
+ age:{type:'choice', kick:'عنك', t:'كم عمرك؟', opts:[{v:'6-8',t:'من 6 إلى 8'},{v:'9-11',t:'من 9 إلى 11'},{v:'12-14',t:'من 12 إلى 14'},{v:'15-17',t:'من 15 إلى 17'},{v:'18-20',t:'من 18 إلى 20'}]},
  enjoy:{type:'faces', kick:'رأيك', t:'كم استمتعت بالنشاط؟'},
  before:{type:'faces', kick:'قبل النشاط', t:'قبل النشاط: كم كنت تعرف عن الرحمة بهذه الفئة؟', h:'مثل: العمال، كبار السن، المرضى، الأيتام...', ends:['لا أعرف شيئًا','أعرف كثيرًا'], labels:['لا شيء','قليلًا','متوسط','جيدًا','كثيرًا']},
  after:{type:'faces', kick:'بعد النشاط', t:'والآن بعد النشاط: كم تعرف عن الرحمة بهذه الفئة؟', ends:['لا أعرف شيئًا','أعرف كثيرًا'], labels:['لا شيء','قليلًا','متوسط','جيدًا','كثيرًا']},
@@ -197,7 +197,7 @@ function render(){
     } else if(q.type==='faces'){
       box.className='faces';
       const labels = q.labels || (lang==='en'?FACE_EN:FACE_AR);
-      for(let i=0;i<5;i++){ const b=document.createElement('button'); b.className='face'+(ans[cur]===i+1?' sel':''); b.innerHTML=faceSVG(i)+`<span>${labels[i]}</span>`;
+      for(let i=4;i>=0;i--){ const b=document.createElement('button'); b.className='face'+(ans[cur]===i+1?' sel':''); b.innerHTML=faceSVG(i)+`<span>${labels[i]}</span>`;
         b.onclick = () => { ans[cur]=i+1; box.querySelectorAll('.face').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 280); };
         box.appendChild(b); }
     } else if(q.type==='multi'){
@@ -207,9 +207,9 @@ function render(){
         b.onclick = () => { const a=ans[cur]; const k=a.indexOf(o.v); k<0?a.push(o.v):a.splice(k,1); b.classList.toggle('sel'); nb.disabled = a.length===0; };
         box.appendChild(b); });
     } else if(q.type==='nps'){
-      box.innerHTML = `<div class="nps"></div><div class="nps-ends"><span>0 = مستبعد</span><span>10 = بالتأكيد</span></div>`;
+      box.innerHTML = `<div class="nps"></div><div class="nps-ends"><span>10 = بالتأكيد</span><span>0 = مستبعد</span></div>`;
       const g = box.querySelector('.nps');
-      for(let i=0;i<=10;i++){ const b=document.createElement('button'); b.textContent=i; if(ans[cur]===i) b.classList.add('sel');
+      for(let i=10;i>=0;i--){ const b=document.createElement('button'); b.textContent=i; if(ans[cur]===i) b.classList.add('sel');
         b.onclick=()=>{ ans[cur]=i; g.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); setTimeout(advance, 250); }; g.appendChild(b); }
     } else if(q.type==='select'){
       const s=document.createElement('select'); s.innerHTML = `<option value="">${lang==='en'?'Choose…':'اختر النشاط…'}</option>` +
@@ -223,10 +223,11 @@ function render(){
       s.onchange = chk; other.oninput = chk;
     } else { // text / input / number
       const f = q.type==='text' ? document.createElement('textarea') : document.createElement('input');
-      if(q.type==='number'){ f.type='number'; f.inputMode='numeric'; f.min=0; } else if(q.type==='input') f.type='text';
+      if(q.type==='number'){ f.type='text'; f.inputMode='numeric'; f.dir='ltr'; f.style.textAlign='center'; } else if(q.type==='input') f.type='text';
       f.placeholder = q.ph || (lang==='en'?'Write here…':'اكتب هنا…'); f.value = ans[cur] ?? ''; box.appendChild(f);
       const nb = nextBtn(q.optional || String(f.value).trim()!=='');
-      f.oninput = () => { ans[cur] = f.value; nb.disabled = !q.optional && f.value.trim()===''; };
+      f.oninput = () => { if(q.type==='number'){ const v = f.value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9]/g,''); if(v!==f.value) f.value=v; }
+        ans[cur] = f.value; nb.disabled = !q.optional && f.value.trim()===''; };
       if(q.optional){ const sk=document.createElement('button'); sk.className='skip'; sk.textContent = lang==='en'?'Skip':'تخطّي'; sk.onclick=()=>{ ans[cur]=''; advance(); }; el.appendChild(sk); }
       setTimeout(()=>f.focus({preventScroll:true}), 350);
     }
